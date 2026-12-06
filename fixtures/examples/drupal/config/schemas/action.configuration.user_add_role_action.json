@@ -1,0 +1,14 @@
+{
+  "$schema": "https://portable-schema.dev/v1/schema",
+  "$id": "drupal:action.configuration.user_add_role_action",
+  "title": "Configuration for the add role action",
+  "type": "object",
+  "properties": {
+    "rid": {
+      "title": "The ID of the role to add",
+      "$ref": "drupal:catalog/config/user_role"
+    }
+  },
+  "required": ["rid"],
+  "unevaluatedProperties": false
+}

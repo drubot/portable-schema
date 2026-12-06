@@ -1,0 +1,10 @@
+{
+  "$schema": "https://portable-schema.dev/v1/schema",
+  "$id": "drupal:catalog/bundles/node",
+  "title": "Content types",
+  "description": "Generated from the bundle info of node: the node.type.* config entities.",
+  "oneOf": [
+    { "const": "article", "title": "Article" },
+    { "const": "page", "title": "Basic page" }
+  ]
+}

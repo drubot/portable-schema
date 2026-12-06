@@ -1,0 +1,30 @@
+{
+  "schema": "drupal:language.content_settings",
+  "valid": false,
+  "errors": [
+    {
+      "instanceLocation": "/target_bundle",
+      "code": "typeBy.unresolved",
+      "params": {
+        "value": "taxonomy",
+        "resolved": "drupal:catalog/bundles/taxonomy"
+      }
+    },
+    {
+      "instanceLocation": "/target_entity_type_id",
+      "code": "enum",
+      "params": {
+        "value": "taxonomy",
+        "allowed": [
+          "node",
+          "taxonomy_term",
+          "user"
+        ]
+      }
+    }
+  ],
+  "messages": [
+    "Bundle: there is no definition for “taxonomy”.",
+    "Entity Type ID: “taxonomy” is not an allowed value. Allowed: Content, Taxonomy term, User."
+  ]
+}

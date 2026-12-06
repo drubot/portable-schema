@@ -1,0 +1,47 @@
+{
+  "$schema": "https://portable-schema.dev/v1/schema",
+  "$id": "drupal:language.content_settings",
+  "title": "Content Language Settings",
+  "$ref": "drupal:config_entity",
+  "properties": {
+    "id": {
+      "title": "ID",
+      "type": "string",
+      "minLength": 1
+    },
+    "target_entity_type_id": {
+      "title": "Entity Type ID",
+      "$ref": "drupal:catalog/plugins/content_entity_type"
+    },
+    "target_bundle": {
+      "title": "Bundle",
+      "type": "string",
+      "portable-typeBy": {
+        "href": "drupal:catalog/bundles/{entity_type}",
+        "source": {
+          "entity_type": "1/target_entity_type_id"
+        }
+      }
+    },
+    "default_langcode": {
+      "title": "Default language",
+      "$ref": "drupal:catalog/default_langcodes"
+    },
+    "language_alterable": {
+      "title": "Allow to alter the language",
+      "$ref": "portable:boolean"
+    }
+  },
+  "required": [
+    "uuid",
+    "langcode",
+    "status",
+    "dependencies",
+    "id",
+    "target_entity_type_id",
+    "target_bundle",
+    "default_langcode",
+    "language_alterable"
+  ],
+  "unevaluatedProperties": false
+}

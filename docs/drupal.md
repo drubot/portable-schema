@@ -154,7 +154,7 @@ From `core/lib/Drupal/Core/TypedData/Plugin/DataType/`:
 | `LinkNotExistingInternal`, `LinkAccess` | `portable-check` (`drupal:LinkNotExistingInternal`, `drupal:LinkAccess`), run on the server |
 | `ValidKeys` | `properties` + `unevaluatedProperties: false` |
 | `ValidSequenceKeys` | `propertyNames` |
-| `PluginExists`, `EntityBundleExists`, `ConfigExists`, `ExtensionExists` | `$ref` to a catalog: checkable live or statically against a site schema dump |
+| `PluginExists`, `EntityBundleExists`, `ConfigExists`, `ExtensionExists`, `RoleExists` | `$ref` to a catalog: checkable live or statically against a site schema dump. Where the catalog depends on another value, e.g. `EntityBundleExists` with `entityTypeId: '%parent.target_entity_type_id'`, `portable-typeBy` selects it ([example](../fixtures/examples/drupal/config/README.md#bundles-and-roles)) |
 | `ValidReference`, `UniqueField`, `UniquePathAlias`, `ReferenceAccess` and other checks that need content or the current user | `portable-check`: run by a provider on the server; reported as unchecked where no provider is available |
 | `Callback` | Case by case. Example: `block.block`'s region check becomes a catalog of the theme's regions, selected with `portable-typeBy` |
 

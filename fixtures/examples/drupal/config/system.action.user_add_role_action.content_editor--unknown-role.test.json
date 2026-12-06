@@ -1,0 +1,22 @@
+{
+  "schema": "drupal:system.action",
+  "valid": false,
+  "errors": [
+    {
+      "instanceLocation": "/configuration/rid",
+      "code": "enum",
+      "params": {
+        "value": "editor",
+        "allowed": [
+          "anonymous",
+          "authenticated",
+          "content_editor",
+          "administrator"
+        ]
+      }
+    }
+  ],
+  "messages": [
+    "The ID of the role to add: “editor” is not an allowed value. Allowed: Anonymous user, Authenticated user, Content editor, Administrator."
+  ]
+}

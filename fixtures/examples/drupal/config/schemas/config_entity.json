@@ -52,6 +52,30 @@
         }
       },
       "additionalProperties": false
+    },
+    "third_party_settings": {
+      "title": "Third party settings",
+      "$comment": "Core types each module's settings as [%parent.%parent.%type].third_party.[%key]. Kept open here: a converter adds one portable-typeBy per config entity type.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "drupal:catalog/modules"
+      },
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "_core": {
+      "type": "object",
+      "properties": {
+        "default_config_hash": {
+          "title": "Default configuration hash",
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+\\n?$",
+          "minLength": 43,
+          "maxLength": 43
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

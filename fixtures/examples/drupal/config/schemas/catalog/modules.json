@@ -26,6 +26,22 @@
     {
       "const": "options",
       "title": "Options"
+    },
+    {
+      "const": "content_translation",
+      "title": "Content Translation"
+    },
+    {
+      "const": "user",
+      "title": "User"
+    },
+    {
+      "const": "language",
+      "title": "Language"
+    },
+    {
+      "const": "taxonomy",
+      "title": "Taxonomy"
     }
   ]
 }
