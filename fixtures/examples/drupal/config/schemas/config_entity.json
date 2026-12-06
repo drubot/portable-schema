@@ -69,7 +69,10 @@
       "properties": {
         "default_config_hash": {
           "title": "Default configuration hash",
-          "type": "string"
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+\\n?$",
+          "minLength": 43,
+          "maxLength": 43
         }
       }
     }

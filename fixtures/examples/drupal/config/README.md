@@ -28,7 +28,7 @@ Both runners run the cases: each `*.yml` config object is validated against the 
 - **`region`** depends on `theme`: `portable-typeBy` selects the theme's region catalog. Core uses a PHP callback for this.
 - **Core's id pattern** uses a lookahead (`(?!\.)`), which is outside the portable regex subset. The converter rewrites it to an equivalent pattern.
 - **Base types stay open; concrete types close the object.**
-- **`required` is on the concrete type:** `block.block.*` is `FullyValidatable`, so it requires the base keys too. The base type `config_entity` has no `required`; it assumes a `FullyValidatable` user, so its keys don't allow `null`. The example leaves out the language catalog and `""` for `id` and `uuid`.
+- **`required` is on the concrete type:** `block.block.*` is `FullyValidatable`, so it requires the base keys too. The base type `config_entity` has no `required`; it assumes a `FullyValidatable` user, so its keys don't allow `null`. The example leaves out the language catalog for `langcode` and `""` for `id` and `uuid`.
 - **`third_party_settings`** is an open object per module on the base type. Core types each module's settings by the config entity type; a converter adds that as `portable-typeBy` per concrete type.
 
 ### What the cases show
@@ -71,7 +71,7 @@ Catalogs of config entities: `EntityBundleExists` on the bundle of core's `langu
 |---|---|
 | `target_bundle`: `EntityBundleExists` with `entityTypeId: '%parent.target_entity_type_id'` | `portable-typeBy` on `1/target_entity_type_id`, selecting the entity type's bundle catalog. Like `region` in the block showcase: the catalog depends on a sibling value |
 | `rid`: `RoleExists` | `$ref` to the role catalog: always the same catalog |
-| `configuration: type: action.configuration.[%parent.plugin]` | `portable-typeBy` on `1/plugin`. Core has no `action.configuration.*` fallback, so neither does the schema |
+| `configuration: type: action.configuration.[%parent.plugin]` | `portable-typeBy` on `1/plugin`. Core's only wildcard is `action.configuration.entity:*:*` for entity action derivatives; the excerpt has none, so the schema has no fallback |
 | `default_langcode`: `Choice` with a callback | `$ref` to a catalog the integration generates from the callback |
 
 Roles and most bundles (node types, vocabularies) are config, not code: these catalogs change when a bundle or role is added or removed. Served live, the site answers with its current bundles and roles. In a site schema dump they are a snapshot, valid for one code base and one state of the configuration.
