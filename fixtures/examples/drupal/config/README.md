@@ -29,6 +29,7 @@ Both runners run the cases: each `*.yml` config object is validated against the 
 - **Core's id pattern** uses a lookahead (`(?!\.)`), which is outside the portable regex subset. The converter rewrites it to an equivalent pattern.
 - **Base types stay open; concrete types close the object.**
 - **`required` is on the concrete type:** `block.block.*` is `FullyValidatable`, so it requires the base keys too. The base type `config_entity` has no `required`; it assumes a `FullyValidatable` user, so its keys don't allow `null`. The example leaves out the language catalog and `""` for `id` and `uuid`.
+- **`third_party_settings`** is an open object per module on the base type. Core types each module's settings by the config entity type; a converter adds that as `portable-typeBy` per concrete type.
 
 ### What the cases show
 
@@ -73,17 +74,19 @@ Catalogs of config entities: `EntityBundleExists` on the bundle of core's `langu
 | `configuration: type: action.configuration.[%parent.plugin]` | `portable-typeBy` on `1/plugin`. Core has no `action.configuration.*` fallback, so neither does the schema |
 | `default_langcode`: `Choice` with a callback | `$ref` to a catalog the integration generates from the callback |
 
-Bundles and roles are config, not code: these catalogs change when a bundle or role is added or removed. Served live, the site answers with its current bundles and roles. In a site schema dump they are a snapshot, valid for one code base and one state of the configuration.
+Roles and most bundles (node types, vocabularies) are config, not code: these catalogs change when a bundle or role is added or removed. Served live, the site answers with its current bundles and roles. In a site schema dump they are a snapshot, valid for one code base and one state of the configuration.
 
 ### What the cases show
 
 | Instance | Valid | Shows |
 |---|---|---|
-| [`language.content_settings.taxonomy_term.tags.yml`](language.content_settings.taxonomy_term.tags.yml) | yes | A bundle checked against its entity type's bundle catalog |
+| [`language.content_settings.taxonomy_term.tags.yml`](language.content_settings.taxonomy_term.tags.yml) | yes | A bundle checked against its entity type's bundle catalog, with Content Translation's third party settings |
 | [`language.content_settings.node.article.yml`](language.content_settings.node.article.yml) | yes | Another entity type selects another bundle catalog |
+| [`language.content_settings.user.user.yml`](language.content_settings.user.user.yml) | yes | An entity type whose single bundle comes from code; `und` as default language |
 | [`language.content_settings.taxonomy_term.tags--bundle-of-other-type.yml`](language.content_settings.taxonomy_term.tags--bundle-of-other-type.yml) | no | `article` exists, but as a node type, not as a vocabulary |
 | [`language.content_settings.taxonomy_term.tags--unknown-entity-type.yml`](language.content_settings.taxonomy_term.tags--unknown-entity-type.yml) | no | An unknown entity type: not in the catalog, and there is no bundle catalog for it |
 | [`system.action.user_add_role_action.content_editor.yml`](system.action.user_add_role_action.content_editor.yml) | yes | The add role action for an existing role |
+| [`system.action.user_remove_role_action.content_editor.yml`](system.action.user_remove_role_action.content_editor.yml) | yes | Another plugin selects another configuration schema |
 | [`system.action.user_add_role_action.content_editor--unknown-role.yml`](system.action.user_add_role_action.content_editor--unknown-role.yml) | no | A role that does not exist (`RoleExists` via the catalog) |
 
 In a generic JSON Schema validator (Ajv, 2020-12, `strict: false`), the unknown entity type gives the expected result: it is a plain catalog. The other two invalid cases pass: the bundle catalog is selected by `portable-typeBy`, and the role catalog sits in the action's configuration, which `portable-typeBy` selects too.

@@ -8,7 +8,8 @@
       "title": "ID",
       "type": "string",
       "$comment": "Core uses /^[a-z0-9_\\.]+$/; PCRE's final $ becomes \\n?$.",
-      "pattern": "^[a-z0-9_.]+\\n?$"
+      "pattern": "^[a-z0-9_.]+\\n?$",
+      "maxLength": 166
     },
     "label": {
       "title": "Label",

@@ -1,0 +1,9 @@
+uuid: 1b3d5f7a-9c2e-4f6a-8b0d-3e5f7a9c1b2d
+langcode: en
+status: true
+dependencies: {  }
+id: user.user
+target_entity_type_id: user
+target_bundle: user
+default_langcode: und
+language_alterable: false

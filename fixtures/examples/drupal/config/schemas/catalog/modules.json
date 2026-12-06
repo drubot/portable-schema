@@ -32,14 +32,6 @@
       "title": "Content Translation"
     },
     {
-      "const": "language",
-      "title": "Language"
-    },
-    {
-      "const": "taxonomy",
-      "title": "Taxonomy"
-    },
-    {
       "const": "user",
       "title": "User"
     }
