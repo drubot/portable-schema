@@ -74,7 +74,8 @@
           "minLength": 43,
           "maxLength": 43
         }
-      }
+      },
+      "additionalProperties": false
     }
   }
 }
