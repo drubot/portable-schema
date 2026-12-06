@@ -1,0 +1,12 @@
+{
+  "$schema": "https://portable-schema.dev/v1/schema",
+  "$id": "drupal:catalog/config/user_role",
+  "title": "Roles",
+  "description": "Generated from the user.role.* config entities.",
+  "oneOf": [
+    { "const": "anonymous", "title": "Anonymous user" },
+    { "const": "authenticated", "title": "Authenticated user" },
+    { "const": "content_editor", "title": "Content editor" },
+    { "const": "administrator", "title": "Administrator" }
+  ]
+}

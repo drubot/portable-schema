@@ -1,0 +1,48 @@
+{
+  "$schema": "https://portable-schema.dev/v1/schema",
+  "$id": "drupal:system.action",
+  "title": "System action",
+  "$ref": "drupal:config_entity",
+  "properties": {
+    "id": {
+      "title": "ID",
+      "type": "string",
+      "$comment": "Core uses /^[a-z0-9_\\.]+$/; PCRE's final $ becomes \\n?$.",
+      "pattern": "^[a-z0-9_.]+\\n?$"
+    },
+    "label": {
+      "title": "Label",
+      "$ref": "portable:label",
+      "minLength": 1
+    },
+    "type": {
+      "title": "Type",
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "plugin": {
+      "title": "Plugin",
+      "$ref": "drupal:catalog/plugins/action"
+    },
+    "configuration": {
+      "portable-typeBy": {
+        "href": "drupal:action.configuration.{plugin}",
+        "source": {
+          "plugin": "1/plugin"
+        }
+      }
+    }
+  },
+  "required": [
+    "uuid",
+    "langcode",
+    "status",
+    "dependencies",
+    "id",
+    "label",
+    "type",
+    "plugin",
+    "configuration"
+  ],
+  "unevaluatedProperties": false
+}

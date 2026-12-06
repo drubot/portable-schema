@@ -1,0 +1,9 @@
+{
+  "$schema": "https://portable-schema.dev/v1/schema",
+  "$id": "drupal:catalog/bundles/taxonomy_term",
+  "title": "Vocabularies",
+  "description": "Generated from the bundle info of taxonomy_term: the taxonomy.vocabulary.* config entities.",
+  "oneOf": [
+    { "const": "tags", "title": "Tags" }
+  ]
+}

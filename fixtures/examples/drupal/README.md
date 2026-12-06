@@ -4,7 +4,7 @@ Portable Schemas for real Drupal cases, with cases both runners run.
 
 | Showcase | Shows |
 |---|---|
-| [`config/`](config) | Config entities: core's `block.block.*` and Drupal Canvas' `canvas.component.*`, with dynamic types and plugin catalogs |
+| [`config/`](config) | Config entities: core's `block.block.*`, `language.content_settings.*.*` and `system.action.*`, and Drupal Canvas' `canvas.component.*`, with dynamic types and catalogs of plugins, bundles and roles |
 | [`node-article/`](node-article) | Content: node/article generated from Typed Data, with field item types and named checks |
 | [`sdc-hero/`](sdc-hero) | An SDC component's props with the library's image and link types, exported as draft-04 for core |
 | [`agent-tool/`](agent-tool) | Agent tools reusing the image field type: MCP tool definitions and a repair loop, identical in PHP and JS |

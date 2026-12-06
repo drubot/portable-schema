@@ -1,0 +1,19 @@
+{
+  "schema": "drupal:language.content_settings",
+  "valid": false,
+  "errors": [
+    {
+      "instanceLocation": "/target_bundle",
+      "code": "enum",
+      "params": {
+        "value": "article",
+        "allowed": [
+          "tags"
+        ]
+      }
+    }
+  ],
+  "messages": [
+    "Bundle: “article” is not an allowed value. Allowed: Tags."
+  ]
+}

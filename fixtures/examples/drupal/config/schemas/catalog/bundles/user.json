@@ -1,0 +1,9 @@
+{
+  "$schema": "https://portable-schema.dev/v1/schema",
+  "$id": "drupal:catalog/bundles/user",
+  "title": "User bundles",
+  "description": "Generated from the bundle info of user: one bundle, named like the entity type.",
+  "oneOf": [
+    { "const": "user", "title": "User" }
+  ]
+}

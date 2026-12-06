@@ -1,0 +1,11 @@
+uuid: 3f1c2a9e-7b4d-4c8e-9a1f-5d6e7f8a9b0c
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.tags
+id: taxonomy_term.tags
+target_entity_type_id: taxonomy
+target_bundle: tags
+default_langcode: site_default
+language_alterable: true
